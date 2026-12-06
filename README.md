@@ -3,6 +3,8 @@
 1. Open Docker Desktop from the Windows Start menu. Wait until its engine is running.
 
 2. Open PowerShell and paste this entire block:
+
+   
 $env:PROJECTS_PATH = Join-Path $env:USERPROFILE "openhands-projects"
 
 docker run -it --rm `
