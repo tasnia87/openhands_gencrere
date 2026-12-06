@@ -1,3 +1,34 @@
+# How to To start the OpenHands installation
+
+1. Open Docker Desktop from the Windows Start menu. Wait until its engine is running.
+
+2. Open PowerShell and paste this entire block:
+$env:PROJECTS_PATH = Join-Path $env:USERPROFILE "openhands-projects"
+
+docker run -it --rm `
+  -p 127.0.0.1:8000:8000 `
+  -e AGENT_CANVAS_ALLOW_LAN_SESSION_KEY=true `
+  -v "$($env:USERPROFILE)\.openhands:/home/openhands/.openhands" `
+  -v "$($env:PROJECTS_PATH):/projects" `
+  ghcr.io/openhands/agent-canvas:1.24.0
+
+You already downloaded this image, so you do not need to download it again.
+
+3. Keep PowerShell open, and open this address in your browser:
+
+http://localhost:8000/canvas
+
+
+
+
+
+
+
+
+
+
+
+
 # Gather — webinar study baseline
 
 A small, local video-conferencing prototype for the GENCRE-RE / OpenHands pilot. Python + Flask + SQLite + plain JavaScript + WebRTC. No API key, paid video service, frontend build, or Docker is required. Python 3.12 is the tested version.
